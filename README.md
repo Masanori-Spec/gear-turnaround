@@ -2,7 +2,7 @@
 
 **Development preview 0.1.0.** [日本語](README.ja.md). A local application that connects equipment reservations, handoffs, returns, inspection, maintenance windows, bounded reallocation and verifiable history. The example equipment and jobs are fictional.
 
-**Status:** backend and independent allocation tests passed on Python 3.12.16; actual Chromium acceptance is pending because the development cloud lacks the browser executable. The repository's verification workflow will test the exact distribution on a standard Ubuntu runner. This is not a formal release or a production-readiness claim.
+**Status:** backend and independent allocation tests passed on Python 3.12.16; actual Chromium acceptance is pending because the development cloud lacks the browser executable. The first exact-package CI (run 52280889629) passed package/backend gates and launched Chromium 151, but the harness stopped at an ambiguous checkout button selector when two reservations were eligible. This replacement targets the intended reservation by ID with strengthened state assertions; its full CI gate has not yet run. This is not a formal release or a production-readiness claim.
 
 ## Download and run
 
