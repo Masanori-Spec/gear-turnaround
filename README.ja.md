@@ -1,45 +1,39 @@
-# GearTurnaround · 機材貸出デスク
+# GearTurnaround v1.0.0 機材貸出デスク
 
-**開発版 0.1.0（正式版ではありません）。** [English](README.md)
+[正式配布ZIP](GearTurnaround-v1.0.0.zip) · [English](README.md) · [MIT](LICENSE)
 
-小規模制作チームを想定し、機材予約・貸出・返却・点検・保守停止・影響のある予約の代替割当・履歴復元を一つのローカルアプリに統合します。サンプルはすべて架空です。
+小規模制作チームの架空機材を対象に、予約、引渡し、延滞・破損返却、点検、計画停止、代替割当の比較と明示確定、監査・履歴分岐・復元を一体化した無料オフラインアプリです。
 
-**検証状況：** Python 3.12.16でバックエンド・独立オラクル・HTTP検証済み。実Chromiumは開発環境のブラウザ実行ファイル欠落で未実施。先行CI (run 52280889629) では配布・バックエンドゲートと実Chromium 151起動に成功した後、引渡し候補2件の選択が曖昧で試験が停止しました。今回の修正版は対象予約IDを明示し状態確認を強化。全CI結果は未確認です。正式版・実運用認定ではありません。
+## 起動
 
-## ダウンロードと起動
-
-1. [GearTurnaround-v0.1.0.zip](GearTurnaround-v0.1.0.zip) をダウンロード
-2. 新しいフォルダに展開。**展開後のGearTurnaroundフォルダ内**で、Python 3.11以上を使って次を実行
+[ZIP](GearTurnaround-v1.0.0.zip) を取得して展開し、**展開後のGearTurnaroundフォルダ内**でPython 3.11以上を使い実行します。
 
 ```sh
 python -m gear.server --db gear-turnaround.sqlite3 --port 8777
 ```
 
-3. ブラウザで http://127.0.0.1:8777 を開く。初期デモは架空。実行時に外部通信・アカウント・課金は不要です。
+ブラウザで http://127.0.0.1:8777 を開きます。初期データは架空で、実行時のログイン・外部通信・課金は不要です。
 
-リポジトリ全体を取得した場合は、ルートから下記の手順でZIPの照合と展開を行えます。
+リポジトリ取得後に照合して展開する場合：
 
 ```sh
-python verify_bundle.py GearTurnaround-v0.1.0.zip SHA256SUMS --extract gear-extracted
+python verify_bundle.py GearTurnaround-v1.0.0.zip SHA256SUMS --extract gear-extracted
 cd gear-extracted/GearTurnaround
 python -m gear.server --db gear-turnaround.sqlite3 --port 8777
 ```
 
-展開先には存在しないフォルダ名を指定してください。外部 [SHA-256照合ファイル](SHA256SUMS) とZIP内部の全ファイルmanifestを検証します。これは内容不整合を検出するもので、暗号学的な配布元証明ではありません。
+存在しない展開先を指定。[外側SHA-256](SHA256SUMS)及び内部の全member manifestを検証します。暗号学的な配布元証明ではありません。
 
-## デモ手順
+## デモ
 
-- 運用ダッシュボード：CAM-Aの延滞と影響予約を確認
-- 影響・代替案：小規模な厳密探索で代替案を比較、明示確定
-- 引渡し・返却：通常/破損返却後の点検、最短準備時間を記録
-- 履歴・バックアップ：全イベント再計算を検証、JSON/CSV出力、別台帳へ復元・過去revisionから分岐
+概要でCAM-Aの延滞と影響予約を確認し、別画面で代替割当を非破壊比較・明示確定。破損/通常返却・点検・再貸出を記録し、履歴検証、JSONバックアップ、CSV、過去revision分岐で元の台帳を残したまま復元できます。詳細な日英資料、合成例、設計と試験はZIP内に収録しています。
 
-詳細な日英README、設計書、サンプル、試験コードはZIP内にあります（`README.md`、`README.ja.md`、`docs/ARCHITECTURE.md`、`docs/VERIFICATION.md`）。
+既存のSnipe-IT・ERPNextにも成熟した資産管理機能があります。本作は単一操作者・小規模制作機材プール・返却準備時間・代替案比較・履歴復旧に限定し、物理安全性、現場需要、複数ユーザー認証を保証しません。
 
-既存のSnipe-IT、ERPNextにも資産履歴・貸出・保守機能があります。本作は小規模機材プールの単一オペレーターに焦点を当て、ローカルでの代替案確認と履歴の非破壊復元を重視したものです。物理的安全性・市場需要・複数ユーザー向け認証の保証はしません。
+## 検証実績
 
-## 検証
+[開発版CI成功 run 52281803642](https://github.com/Masanori-Spec/gear-turnaround/actions/runs/52281803642)（2026年12月28日）。開発ZIP SHA `e3b1e0f9d1d20655cedfda5618494371224dcea0c0d2eb5ef7b97b3f3ef6cf5f` の外側/全member照合・改変拒否3件、26テスト（独立探索1,000比較を含む）、実Chromium 151の14検査（外部通信0・ページエラー0）合格。実機スマートフォン、他ブラウザ、手動スクリーンショット目視は未検証です。
 
-[CI workflow](.github/workflows/verify.yml) はZIP外部SHA、全member manifest、改変拒否の試験、展開後のアプリ側manifest、独立探索oracle・HTTP・JavaScript構文と実Playwright Chromiumを順に検証します。
+正式配布v1.0.0は検証済みアプリ・テストのバイトをそのまま保持しています（画面内部の0.1.0開発版表記も保持）。配布資料とZIP選択を変更し、正確な正式ZIPを対象とした[CI workflow](.github/workflows/verify.yml)は公開後に別途実行します。最新のActions結果を参照してください。標準Ubuntu runner、公式Playwright、artifacts・有料runnerなし。
 
-[MITライセンス](LICENSE)。
+MIT。

@@ -10,7 +10,7 @@ import stat
 import tempfile
 import zipfile
 
-ZIP_NAME = "GearTurnaround-v0.1.0.zip"
+ZIP_NAME = "GearTurnaround-v1.0.0.zip"
 ROOT = "GearTurnaround/"
 MANIFEST = ROOT + "MANIFEST.sha256"
 SHA_LINE = re.compile(r"([0-9a-f]{64})  ([A-Za-z0-9._/-]+)")
